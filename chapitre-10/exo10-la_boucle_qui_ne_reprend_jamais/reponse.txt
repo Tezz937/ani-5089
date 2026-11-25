@@ -1,0 +1,10 @@
+Ou la boucle s'est arretee :
+A la trame 8, la premiere trame de pause. Le journal montre "trame : 8, rend : 0, debut : 1, fin : 0" : le debut de trame a ete appele, shouldRender valait faux, donc le test de rendu a ete saute, et avec lui l'appel de fin de trame qui etait a l'interieur. La trame est restee ouverte. A la trame 9, l'attente de trame est appelee alors que la trame precedente n'a jamais ete finie : elle ne rend jamais la main. Les trames 9 a 20 montrent "debut : 0, fin : 0" : la boucle est bloquee a l'attente. Meme quand shouldRender redevient vrai (a partir de la trame 13), rien ne repart : le journal reste a zero jusqu'a la trame 20, et avant.png montre l'ecran fige sur l'image de la trame 7.
+
+Pourquoi aucun message n'est apparu :
+Parce que rien n'a echoue. Chaque appel a eu un resultat valide : le debut de trame a reussi, et pendant la pause on n'a appele aucune fonction fautive. L'erreur est un appel qui manque, et un appel qui manque ne renvoie aucun code. L'attente suivante ne signale rien non plus : elle attend, c'est son travail. Pas de plantage, pas de journal d'erreur, pas de message. Ce que je vois, c'est un casque dont l'image ne bouge plus. Dans mon banc, l'attente renvoie un refus pour que le journal puisse continuer ; avec un vrai runtime, le programme resterait simplement suspendu.
+
+Ce que je fais maintenant a chaque trame :
+Je finis chaque trame que j'ai commencee, hors du test de rendu : le test decide seulement si je dessine, jamais si je ferme la trame. Si shouldRender est faux, j'appelle quand meme la fin de trame, avec zero couche. La boucle fait toujours les six gestes dans l'ordre : pompe d'evenements, attente, debut, synchronisation des actions, rendu conditionnel, fin. Avec ce changement, le journal montre "fin : 1" sur les 20 trames, les cinq trames de pause (8 a 12) ont "rend : 0, debut : 1, fin : 1", et la boucle reprend a la trame 13 (apres.png). Je compte aussi les debuts et les fins : si les deux nombres different, c'est la que je cherche.
+
+Note : les captures sont dessinees par le rendu logiciel de boucle.cpp (le banc n'a ni fenetre ni casque), pas par MaSalle.
