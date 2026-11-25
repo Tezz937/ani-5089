@@ -1,0 +1,5 @@
+Pourquoi la trame 5 reprend sur l'image 2 :
+Les trames 3 et 4 ne produisent aucune image : elles n'empruntent donc aucune image dans l'anneau et ne font pas avancer son index. Après la trame 2, l'index courant vaut 2. La trame 5 reprend donc sur l'image d'index 2, puis l'anneau revient à l'index 0 après cet emprunt.
+
+Pourquoi on finit une trame sans rien dessiner :
+La fin de trame doit être appelée à chaque trame commencée, même lorsque le casque est posé et que shouldRender vaut faux. Elle permet au runtime de clôturer correctement le cycle en cours. Si on l'oublie pendant une trame sans rendu, la trame reste ouverte et peut empêcher les suivantes de reprendre normalement.
