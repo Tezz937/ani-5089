@@ -1,0 +1,9 @@
+Ce que la couche dit vraiment :
+La couche de projection ne dit pas ou est la tete. Elle dit d'ou l'image a ete vue : elle porte la pose et le champ de vision utilises au rendu. Dans mon banc, la tete tourne de 1,5 degre par trame (108 degres par seconde a 72 trames par seconde). A la trame 3, j'ai dessine avec un lacet de 9,50 degres, et la couche porte 9,50, meme si la tete est deja plus loin quand je la soumets.
+
+Ce que le compositeur en fait :
+Au moment de l'affichage, il connait la vraie pose : 11,00 degres. Il compare avec la pose soumise et decale l'image de reel - soumis. Avec la pose du rendu, il corrige de 11,00 - 9,50 = 1,50 degre : l'image parait vue depuis 11,00, et l'erreur qui reste vaut 0,00 (SANS -1,50, AVEC 0,00, JUSTE). Sur rendu.png, la scene colle aux contours blancs, qui montrent ou elle devrait etre.
+
+Pourquoi la pose fraiche ne corrige rien :
+Si je redemande la pose juste avant de soumettre, j'obtiens 11,00 : la pose reelle, a la trame 3. Le compositeur calcule alors 11,00 - 11,00 = 0 et ne decale rien. L'image dessinee depuis 9,50 reste affichee telle quelle, et l'erreur reste de -1,50 degre, exactement celle qu'on aurait sans reprojection (SANS -1,50, AVEC -1,50, SANS EFFET). C'est ce que montre fraiche.png : la scene glisse de 1,50 degre par rapport aux contours blancs, soit environ 20 pixels sur mon image. La pose fraiche est plus vraie pour repondre a "ou est la tete", mais elle est fausse pour repondre a "d'ou l'image a ete vue", et c'est cette seconde question que la couche pose. Rien ne plante et le code fautif marche sur un simulateur.
+Limite de mon banc : il n'y a aucune latence entre la soumission et l'affichage, donc la pose fraiche y est exactement la pose reelle. Les deux captures sont prises a la meme trame (la trame 3) et sont dessinees par le rendu logiciel de soumettre.cpp, pas par MaSalle.
