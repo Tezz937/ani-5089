@@ -1,0 +1,11 @@
+--- simulateur/fabrique.cpp
++++ casque/fabrique.cpp
+@@ -304,7 +304,7 @@
+     const char *fichierPng = argc > 1 ? argv[1] : "capture.png";
+ 
+     DescSession desc;
+-    desc.backend = Backend::Simulateur;  // LE CHAMP : la seule ligne qui change entre les deux executions
++    desc.backend = Backend::Casque;  // LE CHAMP : la seule ligne qui change entre les deux executions
+ 
+     Resultat r = Fabrique(desc);
+     Image img = Boucle(*r.session);
