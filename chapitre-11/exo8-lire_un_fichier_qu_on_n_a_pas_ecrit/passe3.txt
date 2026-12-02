@@ -1,0 +1,13 @@
+Fichier lu : Modules/Runtime/NKRenderer/src/NKRenderer/NkContextFactory.cpp (292 lignes), avec son en-tete NkContextFactory.h (99 lignes).
+
+Ma question :
+Que se passe-t-il si on demande Vulkan sur une machine ou il n'y a pas de pilote Vulkan : la factory se replie-t-elle toute seule sur autre chose, comme le fait le backend du chapitre ?
+
+Le chemin que j'ai suivi :
+1. Create, ligne 44. Premier garde (lignes 46-50) : NkGraphicsApiIsAvailable(desc.api). Cette fonction est decidee a la compilation (le .h le dit pour IsApiSupported). Sur une machine ou le code Vulkan a ete compile mais ou le pilote manque, elle repond oui. Ce garde ne protege pas contre mon cas.
+2. Le switch, lignes 54-107. Pour NK_API_VULKAN (ligne 64) : ctx = std::make_unique<NkVulkanContext>(). A ce stade l objet existe, mais Initialize n a pas encore ete appele.
+3. Lignes 110-115 : ctx->Initialize(window, desc). C'est ici que le pilote absent se manifeste. Si Initialize rend faux, la factory journalise "Failed to initialize Vulkan context" avec logger.Error et fait return nullptr. Le unique_ptr detruit le contexte a la sortie : pas de fuite.
+4. Il n'y a aucune autre branche. Create n'essaie ni OpenGL, ni le logiciel : la boucle de replis du chapitre n'est pas ici.
+5. IsApiSupported, ligne 171, fait justement la verification qui manquait. Pour Vulkan (lignes 187-200) il fait dlopen("libvulkan.so.1") sous Linux, LoadLibraryA("vulkan-1.dll") sous Windows, puis ferme aussitot la bibliotheque. Mais Create ne l'appelle jamais : j'ai cherche IsApiSupported dans tout le .cpp, il n'est appele nulle part ailleurs que dans sa propre definition.
+6. GetDefaultApi, ligne 155, ne regarde pas non plus IsApiSupported. Le commentaire de la ligne 165 dit "Vulkan si disponible, sinon OpenGL", mais le code de la ligne 166 retourne toujours NK_API_VULKAN : le commentaire promet un repli que le code ne fait pas.
+Reponse : non. Sur une machine sans pilote Vulkan, Create rend nullptr apres un message d'erreur dans le journal, et c'est a l'application d'avoir verifie IsApiSupported avant, puis de redescendre elle-meme (OpenGL, puis le rendu logiciel NK_API_SOFTWARE). La factory fournit les pieces du repli (IsApiSupported, GetDefaultApi) mais ne les assemble pas. Un programme qui ne verifie pas obtient nullptr, et s'il ne teste pas ce nullptr, il plante plus loin.

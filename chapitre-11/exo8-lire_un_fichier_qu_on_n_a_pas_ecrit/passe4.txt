@@ -1,0 +1,10 @@
+Fichier lu : Modules/Runtime/NKRenderer/src/NKRenderer/NkContextFactory.cpp (292 lignes), avec son en-tete NkContextFactory.h (99 lignes).
+
+Decision 1 : ne pas essayer le pre-sondage GLX sous WSL (lignes 135-143 de NkContextFactory.cpp).
+Le commentaire dit que sous WSL/WSLg certaines piles GLX plantent dans la phase de pre-probe, avant meme la creation du vrai contexte. Le code detecte WSL avec deux variables d'environnement (WSL_INTEROP et WSL_DISTRO_NAME), journalise un avertissement, puis rend true sans injecter les hints. Ce que cette decision evite : un plantage du processus avant que la premiere fenetre n'existe, sans message utile. Elle evite aussi de renoncer a OpenGL : on saute l'injection proactive et on laisse InitGLX choisir la configuration plus tard.
+
+Decision 2 : n'injecter que le VisualID, jamais le GLXFBConfig* (lignes 274-279).
+Le commentaire dit de ne PAS propager le pointeur GLXFBConfig : il est lie au Display courant, et InjectGLXHints ouvre un Display temporaire qu'elle ferme (XCloseDisplay, ligne 286) avant de rendre la main. Le code ecrit donc NK_GLX_VISUAL_ID avec vi->visualid et force NK_GLX_FB_CONFIG_PTR a 0. Ce que cette decision evite : un pointeur pendant (dangling pointer), un plantage possible bien plus tard, dans NkWindow, sans rapport apparent avec la cause. L'entier VisualID reste valable apres la fermeture du Display, pas le pointeur.
+
+Decision 3 : verifier la presence de Vulkan en chargeant la bibliotheque a l'execution (lignes 188-199).
+Le commentaire dit : "Sans linker contre Vulkan ici, on peut charger libvulkan dynamiquement". Le code fait LoadLibraryA / dlopen, regarde si ca repond, puis FreeLibrary / dlclose. Ce que cette decision evite : une liaison statique qui empecherait le programme de demarrer sur une machine sans Vulkan, avant la premiere ligne de main. C'est la meme raison que le chapitre donne pour le chargement a l'execution d'OpenXR : le refus devient une simple valeur de retour (false) au lieu d'un executable qui ne se lance pas.

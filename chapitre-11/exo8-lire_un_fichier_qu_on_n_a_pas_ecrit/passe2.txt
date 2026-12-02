@@ -1,0 +1,10 @@
+Fichier lu : Modules/Runtime/NKRenderer/src/NKRenderer/NkContextFactory.cpp (292 lignes), avec son en-tete NkContextFactory.h (99 lignes).
+
+Ce que ce fichier expose :
+Quatre fonctions statiques publiques sur la classe NkContextFactory (nkentseu), et rien d'autre. Le constructeur est supprime (NkContextFactory() = delete), donc la classe n'est jamais instanciee : c'est un espace de noms deguise.
+1. Create(const NkContextDesc& desc, const NkWindow& window) -> std::unique_ptr<NkIGraphicsContext> : cree et initialise le contexte, ou rend nullptr. L'appelant recoit une interface (NkIGraphicsContext), jamais le type concret.
+2. PrepareWindowConfig(const NkContextDesc& desc, NkWindowConfig& outConfig) -> bool : a appeler avant la creation de la fenetre. Ne fait quelque chose que pour OpenGL sous XLib/XCB, ou elle remplit outConfig.surfaceHints.
+3. GetDefaultApi() -> NkGraphicsApi : l'API par defaut de la plateforme (DirectX 12 sous Windows, Metal sur Apple, Vulkan sur Android et Linux, WebGL sur Emscripten).
+4. IsApiSupported(NkGraphicsApi api) -> bool : verification a l'execution, plus precise que NkGraphicsApiIsAvailable, qui est decidee a la compilation.
+Ce que le fichier n'expose pas : InjectGLXHints est prive et n'existe que si NKENTSEU_WINDOWING_XLIB ou XCB est defini. Les contextes concrets (NkOpenGLContext, NkVulkanContext, NkSoftwareContext, NkDX11Context, NkDX12Context, NkMetalContext) sont inclus dans le .cpp seulement : l'appelant n'a pas a les connaitre, ce qui est tout l'interet de la factory. Les types qui traversent la frontiere sont NkContextDesc, NkWindow, NkWindowConfig, NkGraphicsApi et NkIGraphicsContext.
+Un point que la frontiere ne montre pas : l'appelant doit enchainer lui-meme IsApiSupported, puis Create, car Create ne l'appelle pas.
