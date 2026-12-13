@@ -6,3 +6,4 @@ Tout ce que l'équipe n'a pas fait elle-même, avec sa source.
 |---|---|
 | Kit R3D 1.1.0 (NKXR, NKRenderer, NKRHI, NKAudio), chargé par Jenga, non recopié dans le dépôt | Rihen, https://github.com/Rihen-Universe/Nkentseu-Kits (version r3d-v1.1.0) |
 | Premier jet du texte de `docs/ETUDE.md` et de `DECISIONS.md` (plan d'expérience, structure des décisions) | Rédigé avec l'aide de Claude (assistant d'IA d'Anthropic), puis relu et repris par l'équipe |
+|  mon journal de la semaine 2 (journal/22P076.md) | Rédigé avec l aide de Claude, relu et validé par moi |
