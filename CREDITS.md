@@ -10,4 +10,3 @@ Tout ce que l'équipe n'a pas fait elle-même, avec sa source.
 | src/ (jalon 3) | Code redige avec l'aide de Claude, relu et compile par moi |
 | src/interface/Vue.h et boucle de main.cpp | Adaptes de l'exemple MonProjetVR du kit R3D 1.1.0 |
 | src/ (jalon 3) | Code redige avec l'aide de Claude, relu et compile par moi |
-| src/interface/Vue.h et boucle de main.cpp | Adaptes de l'exemple MonProjetVR du kit R3D 1.1.0 |
