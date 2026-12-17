@@ -1,0 +1,14 @@
+# SalleEvacuation : projet VR-31 (La salle de classe a evacuer), avec le seul kit R3D 1.1.0.
+# Le kit n'est pas dans le depot : il se pose dans %LOCALAPPDATA%\Jenga\kits\R3D (voir README.md).
+from Jenga import *
+
+with workspace("SalleEvacuation", location="."):
+    configurations(["Debug", "Release"])
+    loadkit("R3D")
+    with project("SalleEvacuation"):
+        consoleapp()
+        language("C++")
+        cppdialect("C++17")
+        location(".")
+        files(["src/**.cpp"])
+        user3d()
