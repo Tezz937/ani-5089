@@ -1,0 +1,8 @@
+Ma hauteur de lettre :
+Je la calcule dans le code avec la regle du chapitre : hauteur = distance / 57. Pour la distance de conception de 1,5 m, cela donne 1,5 / 57 = 26 mm. Je garde cette meme hauteur de 26 mm pour les trois captures (75 cm, 1,50 m et 3 m). Avec la densite du casque que je simule, environ 21 pixels par degre (le programme l'ecrit dans le journal), 26 mm font 21 pixels a 1,50 m, donc juste au-dessus du seuil de vingt.
+
+A quelle distance ca cesse d'etre lisible :
+A 75 cm la lettre occupe deux degres, soit environ 42 pixels : tres lisible. A 1,50 m elle occupe un degre, environ 21 pixels : lisible, de justesse. A 3 m elle n'occupe plus qu'un demi-degre, environ 10 pixels : penible, on devine au lieu de lire. Le seuil de vingt pixels est franchi vers 1,6 m, donc le texte cesse d'etre lisible un peu au-dela de 1,50 m, et il est franchement penible a 3 m. Pour qu'il reste lisible a 3 m, il faudrait des lettres de 53 mm, deux fois plus grandes. Ces valeurs sont les lignes « prevu » que le programme ecrit dans son journal pour les trois distances.
+
+Ce que j'ai supprime du texte :
+Mon panneau precedent avait quatre lignes, plus de cent caracteres : un titre (SALLE A EVACUER), la consigne sur la porte verte, une phrase « pour la trouver » et une ligne de mise au point avec la position de la tete et le numero d'image. J'ai supprime le titre, la ligne de mise au point (utile pour moi, inutile pour celui qui lit) et la fin de phrase, et j'ai raccourci la consigne. Il reste trois lignes et 41 caracteres : SORTIE, PORTE VERTE A DROITE, ECOUTE L'ALARME. Les lettres sont majuscules et sans accent parce que la police embarquee n'a pas d'accents ; c'est aussi plus lisible a petite taille.
