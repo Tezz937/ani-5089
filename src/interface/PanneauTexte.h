@@ -24,6 +24,25 @@ namespace salle {
 		float32 hauteurM;
 	};
 
+	// ---- Taille des lettres : calculee a partir de la distance de lecture (jalon 4) -----------------------
+	// Regle du cours : une lettre lisible sous-tend environ un degre, soit une hauteur de distance / 57.
+	// On part donc de la distance a laquelle la personne se tient (kDistanceLecture) et on en deduit la
+	// hauteur reelle des lettres en metres ; la taille a l'ecran en decoule ensuite, a chaque image, de la
+	// distance courante a l'oeil. (Avant : un coefficient de 0,8 fois le pas de ligne, sans distance.)
+	constexpr float32 kDistanceLecture = 1.5f;   // m : ou se tient la personne devant le panneau
+	constexpr float32 kDegre = 57.f;             // 1 / (angle d'un degre en radians), arrondi
+	constexpr float32 kCapitaleParEm = 0.7f;     // hypothese : hauteur d'une majuscule = 0,7 x taille de police
+	constexpr float32 kPasParEm = 1.3f;          // interligne = 1,3 x taille de police
+	constexpr float32 kMargeM = 0.03f;           // marge du cadre, en metres
+
+	inline float32 HauteurLettreM(float32 distanceM) { return distanceM / kDegre; }
+	inline float32 TailleEmM() { return HauteurLettreM(kDistanceLecture) / kCapitaleParEm; }
+
+	// Un panneau dont la hauteur est deduite du nombre de lignes et de la taille des lettres.
+	inline PanneauTexte PanneauPourLignes(const NkVec3f &centre, float32 largeurM, int32 nLignes) {
+		return { centre, largeurM, (float32)nLignes * TailleEmM() * kPasParEm + 2.f * kMargeM };
+	}
+
 	// Dessine le panneau pour un oeil. Rend faux s'il est derriere l'oeil ou ne tient pas dans la moitie.
 	inline bool DessinerPanneau(NkRender2D *r2d, NkTextRenderer *texte, const nkxr::NkXrView &vue,
 								const Moitie &p, const PanneauTexte &pan, const char *const *lignes,
@@ -42,11 +61,11 @@ namespace salle {
 
 		if (texte == nullptr || nLignes <= 0) return true;
 		const NkFontHandle police = texte->GetDefaultFont();
-		const float32 pas = (H * 0.86f) / (float32)nLignes;  // hauteur de ligne en pixels
-		const float32 taille = pas * 0.80f;                   // taille des lettres
+		const float32 taille = TailleEmM() * ppm;     // taille de police en pixels, depuis la distance de lecture
+		const float32 pas = taille * kPasParEm;        // interligne en pixels
+		const float32 marge = kMargeM * ppm;
 		for (int32 i = 0; i < nLignes; ++i) {
-			texte->DrawText({ r.x + L * 0.05f, r.y + H * 0.07f + (float32)i * pas }, lignes[i], police, taille,
-							0xFFFFFFFF);
+			texte->DrawText({ r.x + marge, r.y + marge + (float32)i * pas }, lignes[i], police, taille, 0xFFFFFFFF);
 		}
 		return true;
 	}

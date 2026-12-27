@@ -112,8 +112,12 @@ int nkmain(const NkEntryState &state) {
 	const float32 demi = (float32)devInit.width * 0.5f;
 	const salle::Moitie moities[nkxr::NK_XR_EYE_COUNT] = { { 0.f, 0.f, demi, (float32)devInit.height },
 														   { demi, 0.f, demi, (float32)devInit.height } };
-	// Le panneau : 1,6 m x 0,8 m, a 3 m devant l'origine, au-dessus du cube (de 1,3 m a 2,1 m de haut).
-	const salle::PanneauTexte panneau = { { 0.f, 1.7f, -3.f }, 1.6f, 0.8f };
+	// Le panneau : 1,0 m de large, a la distance de lecture (1,5 m) devant l'origine, a hauteur d'yeux ;
+	// sa hauteur et la taille de ses lettres sont deduites de la distance de lecture (PanneauTexte.h).
+	const salle::PanneauTexte panneau = salle::PanneauPourLignes({ 0.f, 1.7f, -salle::kDistanceLecture }, 1.0f, 4);
+	logger.Infof("[SalleEvacuation] panneau : lettres de %.1f mm (distance de lecture %.2f m, 1 degre), cadre %.2f x %.2f m\n",
+				 salle::HauteurLettreM(salle::kDistanceLecture) * 1000.f, salle::kDistanceLecture, panneau.largeurM,
+				 panneau.hauteurM);
 
 	nkxr::NkXrView vues[nkxr::NK_XR_EYE_COUNT];
 	uint64 image = 0, vuesLocalisees = 0;
