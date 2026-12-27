@@ -79,4 +79,48 @@ namespace salle {
 		if (CouperAuPanneau(p, ea, eb)) r2d->DrawLine(ea, eb, couleur, epaisseur);
 	}
 
+	// ---- Version optimisee (jalon 4) -----------------------------------------------------------
+	// Ce que fait la version de base, image apres image, pour chaque segment et chaque oeil : quatre
+	// tangentes recalculees a CHAQUE projection, et un sommet partage (cube : 3 aretes par sommet) projete
+	// autant de fois qu'il a d'aretes. Ici : les tangentes et la rotation sont calculees UNE fois par oeil et
+	// par image, et chaque sommet du cube et de la porte est amene dans le repere de l'oeil UNE seule fois.
+	struct OeilPrepare {
+		NkVec3f position;
+		nkentseu::math::NkQuatf inverse;  // conjuguee de l'orientation
+		float32 gauche, haut, invLargeur, invHauteur;
+	};
+
+	inline OeilPrepare PreparerOeil(const nkxr::NkXrView &vue) {
+		OeilPrepare o;
+		o.position = vue.position;
+		o.inverse = vue.orientation.Conjugate();
+		const float32 g = math::NkTan(vue.fov.angleLeft), d = math::NkTan(vue.fov.angleRight);
+		const float32 h = math::NkTan(vue.fov.angleUp), b = math::NkTan(vue.fov.angleDown);
+		o.gauche = g;
+		o.haut = h;
+		o.invLargeur = 1.f / (d - g);
+		o.invHauteur = 1.f / (h - b);
+		return o;
+	}
+
+	inline NkVec3f VersOeilP(const OeilPrepare &o, const NkVec3f &monde) { return o.inverse * (monde - o.position); }
+
+	// Meme resultat que Segment(), a partir de deux points DEJA dans le repere de l'oeil.
+	inline void SegmentLocal(NkRender2D *r2d, const OeilPrepare &o, const Moitie &p, NkVec3f la, NkVec3f lb,
+							 const NkVec4f &couleur, float32 epaisseur = 2.f) {
+		const bool aDevant = la.z <= -kProche, bDevant = lb.z <= -kProche;
+		if (!aDevant && !bDevant) return;
+		if (!aDevant || !bDevant) {
+			const float32 t = (-kProche - la.z) / (lb.z - la.z);
+			const NkVec3f coupe = { la.x + (lb.x - la.x) * t, la.y + (lb.y - la.y) * t, -kProche };
+			if (!aDevant) la = coupe; else lb = coupe;
+		}
+		const float32 ia = 1.f / -la.z, ib = 1.f / -lb.z;
+		NkVec2f ea = { p.x + ((la.x * ia - o.gauche) * o.invLargeur) * p.l,
+					   p.y + ((o.haut - la.y * ia) * o.invHauteur) * p.h };
+		NkVec2f eb = { p.x + ((lb.x * ib - o.gauche) * o.invLargeur) * p.l,
+					   p.y + ((o.haut - lb.y * ib) * o.invHauteur) * p.h };
+		if (CouperAuPanneau(p, ea, eb)) r2d->DrawLine(ea, eb, couleur, epaisseur);
+	}
+
 } // namespace salle

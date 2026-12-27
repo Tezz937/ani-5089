@@ -1,0 +1,12 @@
+mode : stereo (deux yeux), code : de base, api : DirectX 11, images : 1440 (apres 60 de chauffe), dessin moyen : 151.9 us, mediane : 109.9 us, p95 : 257.6 us, max : 1317.9 us, image moyenne : 24384.7 us
+mode : stereo (deux yeux), code : optimise, api : DirectX 11, images : 1440 (apres 60 de chauffe), dessin moyen : 160.0 us, mediane : 167.8 us, p95 : 226.2 us, max : 1543.3 us, image moyenne : 27183.6 us
+mode : mono (oeil gauche), code : de base, api : DirectX 11, images : 1440 (apres 60 de chauffe), dessin moyen : 124.1 us, mediane : 123.1 us, p95 : 152.7 us, max : 1305.5 us, image moyenne : 22141.5 us
+mode : mono (oeil gauche), code : optimise, api : DirectX 11, images : 1440 (apres 60 de chauffe), dessin moyen : 94.0 us, mediane : 102.1 us, p95 : 129.0 us, max : 1591.2 us, image moyenne : 22245.6 us
+mode : stereo (deux yeux), code : de base, api : DirectX 11, images : 1440 (apres 60 de chauffe), dessin moyen : 236.9 us, mediane : 236.4 us, p95 : 277.3 us, max : 2216.9 us, image moyenne : 18549.8 us
+mode : stereo (deux yeux), code : optimise, api : DirectX 11, images : 1440 (apres 60 de chauffe), dessin moyen : 191.4 us, mediane : 190.1 us, p95 : 237.6 us, max : 1183.0 us, image moyenne : 28144.6 us
+mode : mono (oeil gauche), code : de base, api : DirectX 11, images : 1440 (apres 60 de chauffe), dessin moyen : 129.9 us, mediane : 129.7 us, p95 : 149.8 us, max : 650.1 us, image moyenne : 18112.6 us
+mode : mono (oeil gauche), code : optimise, api : DirectX 11, images : 1440 (apres 60 de chauffe), dessin moyen : 116.7 us, mediane : 112.0 us, p95 : 135.7 us, max : 1423.4 us, image moyenne : 18136.7 us
+mode : stereo (deux yeux), code : de base, api : DirectX 11, images : 1440 (apres 60 de chauffe), dessin moyen : 177.7 us, mediane : 178.4 us, p95 : 263.5 us, max : 4327.7 us, image moyenne : 22947.5 us
+mode : stereo (deux yeux), code : optimise, api : DirectX 11, images : 1440 (apres 60 de chauffe), dessin moyen : 210.8 us, mediane : 199.0 us, p95 : 243.6 us, max : 11218.5 us, image moyenne : 23104.6 us
+mode : mono (oeil gauche), code : de base, api : DirectX 11, images : 1440 (apres 60 de chauffe), dessin moyen : 57.0 us, mediane : 50.0 us, p95 : 110.6 us, max : 715.4 us, image moyenne : 24918.8 us
+mode : mono (oeil gauche), code : optimise, api : DirectX 11, images : 1440 (apres 60 de chauffe), dessin moyen : 113.3 us, mediane : 111.4 us, p95 : 130.6 us, max : 1398.5 us, image moyenne : 20406.6 us
